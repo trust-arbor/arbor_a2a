@@ -89,9 +89,9 @@ def conformance(manifest):
     dirty = run(['git', '-C', str(target), 'status', '--porcelain'], capture_output=True).stdout.strip()
     if head != manifest['tck']['revision'] or dirty:
         raise RuntimeError('TCK checkout must be clean at the pinned revision')
-    venv = ROOT / '.venv'
+    venv = ROOT / '.venv-tck'
     if not (venv / 'bin/python').exists():
-        run(['uv', 'venv', '--python', '3.13', str(venv)])
+        run(['uv', 'venv', '--python', '3.15', str(venv)])
     run(['uv', 'pip', 'install', '--python', str(venv / 'bin/python'), '--require-hashes', '-r', 'test/conformance/requirements.txt'])
     with service(['mix', 'run', 'dev/conformance_server.exs'], 'tck-server.log') as base:
         command = [str(venv / 'bin/python'), '-m', 'pytest']

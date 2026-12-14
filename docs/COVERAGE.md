@@ -45,19 +45,12 @@ The next CI run reached the real-provider checks and exposed a relative Python
 executable lookup; the helper now selects the repository interpreter by absolute
 path. Authentication assertion counts and protocol coverage are unchanged.
 
-The baseline original TCK lane contains **25 cases: 24 pass, one reviewed
-HTTP-content-type skip**. The expanded lane selects **157 original assertions**
-for public cards, core JSON-RPC/REST operations, data models and streaming.
-These lanes overlap; do not add their counts as unique requirements.
-
-The TCK pins **v1.0.0**, not our v1.0.1 source. Three conflicting cases are
-excluded from the expanded profile with explicit reasons in the manifest:
-its generic unsupported-media requirement lacks `expected_error` in two
-bindings, and its REST cancellation validator expects 409 where canonical
-v1.0.1 §5.4 specifies 400. Its gRPC transport passes an absolute interface URL
-directly to DNS; gRPC is qualified separately with real peers. The original
-assertions are not patched. Unconfigured capability/transport skips are not
-counted as passing assertions.
+The v1.0.1 TCK baseline has **24 cases**. The two reviewed skips cover
+custom bindings and HTTP 415 before JSON-RPC dispatch. The expanded profile
+checks **157 cases**, including unsupported media on both bindings and
+terminal cancellation on HTTP+JSON. The two profiles overlap. Success and
+error responses default to `application/a2a+json` and can return generic
+JSON when requested. See [testing](TESTING.md) for the gRPC limitation.
 
 Independent SDK evidence covers original core calls in both directions,
 JSON-RPC streaming, SDK clients against REST/gRPC, and Elixir clients against

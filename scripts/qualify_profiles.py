@@ -21,14 +21,14 @@ def main():
         run(['git','-C',str(target),'checkout','--detach',manifest['tck']['revision']])
     if run(['git','-C',str(target),'rev-parse','HEAD'],capture_output=True).stdout.strip() != manifest['tck']['revision'] or run(['git','-C',str(target),'status','--porcelain'],capture_output=True).stdout.strip():
         raise RuntimeError('TCK must be clean at the reviewed revision')
-    if not (ROOT / '.venv/bin/python').exists():
-        run(['uv','venv','--python','3.13',str(ROOT/'.venv')])
-    run(['uv','pip','install','--python',str(ROOT/'.venv/bin/python'),'--require-hashes','-r','test/conformance/requirements.txt'])
+    if not (ROOT / '.venv-tck/bin/python').exists():
+        run(['uv','venv','--python','3.15',str(ROOT/'.venv-tck')])
+    run(['uv','pip','install','--python',str(ROOT/'.venv-tck/bin/python'),'--require-hashes','-r','test/conformance/requirements.txt'])
     before = source_digest()
     results = {}
     with service(['mix','run','dev/full_conformance_server.exs'],'profiles-server.log') as base:
         if args.kind in ['all','conformance']:
-            command=[str(ROOT/'.venv/bin/python'),'-m','pytest']+[str(target/p) for p in profile['tests']]
+            command=[str(ROOT/'.venv-tck/bin/python'),'-m','pytest']+[str(target/p) for p in profile['tests']]
             command+=['--sut-host',base,'--transport',','.join(profile['transports']),'-q','--tb=short','--junitxml',str(REPORTS/'profiles-tck.xml'),'-o','asyncio_default_fixture_loop_scope=function']
             with (REPORTS/'profiles-tck.log').open('w') as log:
                 run(command,stdout=log,stderr=subprocess.STDOUT,timeout=180)

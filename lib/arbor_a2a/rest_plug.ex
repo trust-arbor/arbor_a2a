@@ -8,6 +8,7 @@ defmodule Arbor.A2A.RestPlug do
   @behaviour Plug
   import Plug.Conn
   alias Arbor.A2A.{Error, HttpPlug, Server}
+  alias Plug.Conn.Utils
   @impl true
   def init(opts), do: HttpPlug.init(opts) |> Keyword.put_new(:rest, true)
   @impl true
@@ -205,11 +206,31 @@ defmodule Arbor.A2A.RestPlug do
   def http_error(_), do: {400, "FAILED_PRECONDITION"}
 
   defp json(conn, status, value) do
+    # A2A 1.0.1 section 11.1 recommends the A2A type for both success and error.
+    accepted =
+      conn
+      |> get_req_header("accept")
+      |> Enum.flat_map(&Utils.list/1)
+      |> Enum.map(&Utils.media_type/1)
+
     media =
-      if Enum.any?(get_req_header(conn, "accept"), &String.contains?(&1, "application/a2a+json")),
-        do: "application/a2a+json",
-        else: "application/json"
+      if quality(accepted, "json") > quality(accepted, "a2a+json"),
+        do: "application/json",
+        else: "application/a2a+json"
 
     conn |> put_resp_content_type(media) |> send_resp(status, Jason.encode!(value))
+  end
+
+  defp quality(accepted, subtype) do
+    Enum.find_value(accepted, 0, fn
+      {:ok, "application", ^subtype, params} ->
+        case Float.parse(Map.get(params, "q", "1")) do
+          {q, ""} when q >= 0 and q <= 1 -> q
+          _ -> 0
+        end
+
+      _ ->
+        nil
+    end)
   end
 end
