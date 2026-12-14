@@ -2,8 +2,8 @@
 
 An Elixir implementation of **A2A v1.0.1 / protocol 1.0**, following the
 ArborMCP, ArborRPC and ArborACP conventions: `Arbor.A2A.*`, explicit supervision,
-caller ownership and tuple results. The API is experimental; no release has
-been published. See [coverage](docs/COVERAGE.md) and
+caller ownership and tuple results. The first release candidate is
+`0.1.0-rc.1`. The API remains experimental. See [coverage](docs/COVERAGE.md) and
 [requirements](docs/REQUIREMENTS.md) for qualified scope and evidence limits.
 
 Features include:
@@ -31,6 +31,18 @@ The official JavaScript SDK is exercised over real HTTP/SSE and gRPC. Unmodified
 upstream TCK tests target the same v1.0.1 release as the library. REST responses
 default to `application/a2a+json` and support explicit generic JSON requests.
 These checks do **not** constitute complete protocol certification.
+
+## Install the candidate
+
+Once the candidate is published, add this dependency to `mix.exs` and run
+`mix deps.get` with Elixir 1.17+ and OTP 27+.
+
+```elixir
+{:arbor_a2a, "== 0.1.0-rc.1"}
+```
+
+ArborRPC resolves transitively at `1.0.0-rc.5`. Use the source checkout to
+run the examples. Applications supply their own HTTP listener.
 
 ## Run the examples
 
