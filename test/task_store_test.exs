@@ -175,8 +175,7 @@ defmodule Arbor.A2A.TaskStoreTest do
   end
 
   test "capacity and task byte limits reject admission" do
-    {:ok, store} = TaskStore.start_link(max_tasks: 1, max_task_bytes: 500)
-    on_exit(fn -> if Process.alive?(store), do: GenServer.stop(store) end)
+    store = start_supervised!({TaskStore, max_tasks: 1, max_task_bytes: 500}, id: :limited_store)
     assert :ok = TaskStore.put(store, :alice, Task.new("ctx", id: "first"))
     assert {:error, %Error{}} = TaskStore.put(store, :alice, Task.new("ctx", id: "second"))
 

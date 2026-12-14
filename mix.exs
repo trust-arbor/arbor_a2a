@@ -10,9 +10,6 @@ defmodule Arbor.A2A.MixProject do
       deps: deps(),
       elixirc_paths: if(Mix.env() == :test, do: ["lib", "test/support"], else: ["lib"]),
       description: "A2A protocol client and Plug server for the Arbor ecosystem",
-      # grpc_server's optional Cowboy >= 2.16 rejects CR/LF response headers.
-      # See docs/DEPENDENCY_SECURITY.md and scripts/check_dependency_policy.py.
-      hex: [ignore_advisories: ["EEF-CVE-2026-43966"]],
       source_url: "https://github.com/trust-arbor/arbor_a2a",
       package: [
         licenses: ["MIT"],
@@ -50,15 +47,15 @@ defmodule Arbor.A2A.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:arbor_rpc, "== 1.0.0-rc.4"},
+      {:arbor_rpc, "== 1.0.0-rc.5"},
       {:protobuf, "~> 0.17"},
-      {:grpc, "~> 1.0"},
-      {:grpc_server, "~> 1.0", optional: true},
-      {:cowboy, ">= 2.16.0 and < 3.0.0", optional: true},
+      {:grpc, "~> 1.1"},
+      {:grpc_server, "~> 1.1", optional: true},
+      {:cowboy, ">= 2.22.0 and < 3.0.0", optional: true},
       {:jcs, "~> 0.2"},
       {:jason, "~> 1.4"},
-      {:plug, "~> 1.18.5 or ~> 1.19.5 or >= 1.20.3 and < 2.0.0"},
-      {:mint, ">= 1.10.2 and < 2.0.0"},
+      {:plug, "~> 1.20 and >= 1.20.6"},
+      {:mint, "~> 1.12"},
       {:castore, "~> 1.0"},
       {:oidcc, "~> 3.9", optional: true},
       {:jose, "~> 1.11 and >= 1.11.13", optional: true},

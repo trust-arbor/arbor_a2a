@@ -4,9 +4,9 @@ defmodule Arbor.A2A.ServerTest do
   import Arbor.A2A.TestSupport
 
   setup do
-    {server, store} = server()
-    on_exit(fn -> if Process.alive?(store), do: GenServer.stop(store) end)
-    %{server: server, store: store}
+    # The store is linked to the test process and exits with it.
+    {server, _store} = server()
+    %{server: server}
   end
 
   test "send, get and list preserve the task, history, context and principal", %{server: server} do

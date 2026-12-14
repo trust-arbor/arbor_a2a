@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Default HTTP+JSON success and error responses to `application/a2a+json`.
+  Honor clients that prefer `application/json`.
+- Align the conformance kit with v1.0.1 and restore the unsupported media
+  and HTTP+JSON terminal cancellation checks. Refresh transport dependencies
+  and remove the Cowlib audit exception.
+
 - Fixed Linux CI access to the non-root Keycloak import fixture; retain startup
   logs and fail promptly when the container exits before readiness.
 - Select the repository's Python interpreter by absolute path for real-provider

@@ -9,15 +9,30 @@ defmodule Arbor.A2A.RestTest do
     opts = RestPlug.init(server: server, path: "/rest")
     response = request(:post, "/rest/message:send", %{"message" => Message.text("hello")}, opts)
     assert response.status == 200
+    assert ["application/a2a+json" <> _] = get_resp_header(response, "content-type")
     task = Jason.decode!(response.resp_body)["task"]
     get = request(:get, "/rest/tasks/#{task["id"]}?historyLength=0", nil, opts)
     assert get.status == 200
     refute Map.has_key?(Jason.decode!(get.resp_body), "history")
     missing = request(:get, "/rest/tasks/missing", nil, opts)
     assert missing.status == 404
+    assert ["application/a2a+json" <> _] = get_resp_header(missing, "content-type")
     assert hd(Jason.decode!(missing.resp_body)["error"]["details"])["reason"] == "TASK_NOT_FOUND"
     list = request(:get, "/rest/tasks?pageSize=1&includeArtifacts=true", nil, opts)
     assert hd(Jason.decode!(list.resp_body)["tasks"])["artifacts"] == []
+  end
+
+  test "REST honors a preference for generic JSON" do
+    {server, _} = TestSupport.server()
+
+    response =
+      conn(:get, "/rest/tasks/missing")
+      |> put_req_header("accept", "application/a2a+json;q=0.5, application/json")
+      |> put_req_header("a2a-version", "1.0")
+      |> RestPlug.call(RestPlug.init(server: server, path: "/rest"))
+
+    assert response.status == 404
+    assert ["application/json" <> _] = get_resp_header(response, "content-type")
   end
 
   test "encoded task IDs remain opaque rather than becoming REST action suffixes" do

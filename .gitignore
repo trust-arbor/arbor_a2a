@@ -29,3 +29,4 @@ arbor_a2a-*.tar
 **/__pycache__/
 *.pyc
 /.tooling/
+/.venv-tck/

@@ -28,9 +28,9 @@ Features include:
   and mutual TLS. OAuth/OIDC uses OIDCC directly; no shared OAuth facade is needed.
 
 The official JavaScript SDK is exercised over real HTTP/SSE and gRPC. Unmodified
-upstream TCK tests are reused; the pinned TCK targets v1.0.0, so reviewed
-incompatibilities with v1.0.1 are documented rather than changing our protocol
-behavior. These checks do **not** constitute complete protocol certification.
+upstream TCK tests target the same v1.0.1 release as the library. REST responses
+default to `application/a2a+json` and support explicit generic JSON requests.
+These checks do **not** constitute complete protocol certification.
 
 ## Run the examples
 
@@ -92,10 +92,10 @@ python3 -B scripts/qualify_profiles.py
 python3 -B scripts/qualify_auth.py
 ```
 
-Qualification needs Node 24+, Git, uv and Python 3.13; real provider qualification
+Qualification needs Node 24+, Git, uv, Python 3.13 for auth and Python 3.15 for the TCK. Provider qualification
 also needs Docker. Missing tools, changed peer revisions, unexpected case
 inventories and unreviewed skips fail their lanes. Reports are kept in ignored
 `reports/` and CI artifacts. See [testing](docs/TESTING.md).
 
 ArborRPC owns JSON-RPC mechanics. This library owns A2A semantics; its published
-`arbor_rpc` dependency remains pinned to `1.0.0-rc.4`.
+`arbor_rpc` dependency remains pinned to `1.0.0-rc.5`.
