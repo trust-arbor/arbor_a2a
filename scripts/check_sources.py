@@ -3,10 +3,19 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def upstream_request(url):
+    request = urllib.request.Request(url)
+    token = os.environ.get('GITHUB_TOKEN')
+    if token and request.type == 'https' and request.host == 'api.github.com':
+        request.add_unredirected_header('Authorization', f'Bearer {token}')
+    return request
 
 
 def main():
@@ -27,7 +36,7 @@ def main():
             ('SDK', 'https://registry.npmjs.org/@a2a-js/sdk/latest', 'version', manifest['sdk']['version'])]
         changed = []
         for name, url, field, expected in checks:
-            with urllib.request.urlopen(url, timeout=20) as response:
+            with urllib.request.urlopen(upstream_request(url), timeout=20) as response:
                 actual = json.load(response)[field]
             if actual != expected:
                 changed.append(f'{name}: reviewed {expected}, upstream {actual}')
