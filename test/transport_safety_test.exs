@@ -1,3 +1,14 @@
+# Compile the handler before ExUnit can schedule the async test module.
+defmodule Arbor.A2A.WatchedAgent do
+  @moduledoc false
+  @behaviour Arbor.A2A.Server.Handler
+  @impl true
+  def handle_message(_params, _context) do
+    send(Arbor.A2A.WatchedAgent.Observer, {:callback_worker, self()})
+    Process.sleep(:infinity)
+  end
+end
+
 defmodule Arbor.A2A.TransportSafetyTest do
   use ExUnit.Case, async: true
   import Plug.Conn
@@ -93,15 +104,5 @@ defmodule Arbor.A2A.TransportSafetyTest do
     Process.exit(caller, :kill)
     assert_receive {:DOWN, ^caller_monitor, :process, ^caller, :killed}, 2_000
     assert_receive {:DOWN, ^monitor, :process, ^worker, :killed}, 2_000
-  end
-end
-
-defmodule Arbor.A2A.WatchedAgent do
-  @moduledoc false
-  @behaviour Arbor.A2A.Server.Handler
-  @impl true
-  def handle_message(_params, _context) do
-    send(Arbor.A2A.WatchedAgent.Observer, {:callback_worker, self()})
-    Process.sleep(:infinity)
   end
 end
