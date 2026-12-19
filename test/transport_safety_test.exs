@@ -77,7 +77,8 @@ defmodule Arbor.A2A.TransportSafetyTest do
   end
 
   test "a disappearing caller cannot leave a callback running forever" do
-    {server, _store} = server(timeout: 25)
+    # Allow for cold module loading before the callback announces itself.
+    {server, _store} = server(timeout: 500)
     server = %{server | handler: Arbor.A2A.WatchedAgent}
     Process.register(self(), Arbor.A2A.WatchedAgent.Observer)
 
@@ -86,10 +87,12 @@ defmodule Arbor.A2A.TransportSafetyTest do
         Server.dispatch(server, "SendMessage", params("timeout"))
       end)
 
-    assert_receive {:callback_worker, worker}
+    assert_receive {:callback_worker, worker}, 2_000
+    caller_monitor = Process.monitor(caller)
     monitor = Process.monitor(worker)
     Process.exit(caller, :kill)
-    assert_receive {:DOWN, ^monitor, :process, ^worker, _}, 1000
+    assert_receive {:DOWN, ^caller_monitor, :process, ^caller, :killed}, 2_000
+    assert_receive {:DOWN, ^monitor, :process, ^worker, :killed}, 2_000
   end
 end
 
