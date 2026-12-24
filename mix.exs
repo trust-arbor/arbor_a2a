@@ -58,7 +58,7 @@ defmodule Arbor.A2A.MixProject do
       {:cowboy, ">= 2.22.0 and < 3.0.0", optional: true},
       {:jcs, "~> 0.2"},
       {:jason, "~> 1.4"},
-      {:plug, "~> 1.20 and >= 1.20.6"},
+      {:plug, "~> 1.21"},
       {:mint, "~> 1.12"},
       {:castore, "~> 1.0"},
       {:oidcc, "~> 3.9", optional: true},

@@ -7,6 +7,7 @@
 First experimental candidate for A2A v1.0.1 (wire protocol 1.0).
 Requires Elixir 1.17+, OTP 27+ and ArborRPC `1.0.0-rc.5`.
 
+- Require Plug 1.21.0 or later in the 1.x series for upload directory isolation.
 - Default HTTP+JSON success and error responses to `application/a2a+json`.
   Honor clients that prefer `application/json`.
 - Align the conformance kit with v1.0.1 and restore the unsupported media
