@@ -1,10 +1,12 @@
 defmodule Arbor.A2A.MixProject do
   use Mix.Project
 
+  @version "0.1.0-rc.1"
+
   def project do
     [
       app: :arbor_a2a,
-      version: "0.1.0-dev",
+      version: @version,
       elixir: "~> 1.17",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -22,8 +24,10 @@ defmodule Arbor.A2A.MixProject do
       ],
       docs: [
         main: "readme",
+        source_ref: "v#{@version}",
         extras: [
           "README.md",
+          "CHANGELOG.md",
           "docs/ARCHITECTURE.md",
           "docs/AUTHENTICATION.md",
           "docs/COVERAGE.md",
@@ -54,7 +58,7 @@ defmodule Arbor.A2A.MixProject do
       {:cowboy, ">= 2.22.0 and < 3.0.0", optional: true},
       {:jcs, "~> 0.2"},
       {:jason, "~> 1.4"},
-      {:plug, "~> 1.20 and >= 1.20.6"},
+      {:plug, "~> 1.21"},
       {:mint, "~> 1.12"},
       {:castore, "~> 1.0"},
       {:oidcc, "~> 3.9", optional: true},
